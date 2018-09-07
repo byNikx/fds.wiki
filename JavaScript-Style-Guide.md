@@ -186,3 +186,102 @@ const copy = { ...original, c: 3 }; // copy => { a: 1, b: 2, c: 3 }
 
 const { a, ...noA } = copy; // noA => { b: 2, c: 3 }
 ```
+
+## Arrays
+* Use the literal syntax for array creation.
+
+```javascript
+// bad
+const items = new Array();
+
+// good
+const items = [];
+```
+
+* Use `Array.push()` instead of direct assignment to add items to an array.
+
+```javascript
+const someStack = [];
+
+// bad
+someStack[someStack.length] = 'abracadabra';
+
+// good
+someStack.push('abracadabra');
+```
+
+* Use array spreads `...` to copy arrays.
+
+```javascript
+// bad
+const len = items.length;
+const itemsCopy = [];
+let i;
+
+for (i = 0; i < len; i += 1) {
+  itemsCopy[i] = items[i];
+}
+
+// good
+const itemsCopy = [...items];
+```
+
+* To convert an iterable object to an array, use spreads `...` instead of `Array.from()`.
+
+```javascript
+const foo = document.querySelectorAll('.foo');
+
+// good
+const nodes = Array.from(foo);
+
+// best
+const nodes = [...foo];
+```
+
+* Use `Array.from()` instead of spread `...` for mapping over iterables, because it avoids creating an intermediate array.
+
+```javascript
+const bar = () => {}
+
+// bad
+const baz = [...foo].map(bar);
+
+// good
+const baz = Array.from(foo, bar);
+```
+
+* Use line breaks after open and before close array brackets if an array has multiple lines
+
+```javascript
+// bad
+const arr = [
+  [0, 1], [2, 3], [4, 5],
+];
+
+const objectInArray = [{
+  id: 1,
+}, {
+  id: 2,
+}];
+
+const numberInArray = [
+  1, 2,
+];
+
+// good
+const arr = [[0, 1], [2, 3], [4, 5]];
+
+const objectInArray = [
+  {
+    id: 1,
+  },
+  {
+    id: 2,
+  },
+];
+
+const numberInArray = [
+  1,
+  2,
+];
+```
